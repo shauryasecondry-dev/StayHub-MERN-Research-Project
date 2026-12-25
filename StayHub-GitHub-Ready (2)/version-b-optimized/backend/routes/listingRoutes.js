@@ -1,0 +1,12 @@
+const router = require("express").Router();
+const controller = require("../controllers/listingController");
+const { requireAuth } = require("../middleware/auth");
+const { wrap } = require("../utils/http");
+router.get("/", wrap(controller.getListings));
+router.get("/:id", wrap(controller.getListing));
+router.post("/", requireAuth, wrap(controller.createListing));
+router.put("/:id", requireAuth, wrap(controller.updateListing));
+router.delete("/:id", requireAuth, wrap(controller.deleteListing));
+router.post("/:id/reviews", requireAuth, wrap(controller.addReview));
+router.delete("/:id/reviews/:reviewId", requireAuth, wrap(controller.deleteReview));
+module.exports = router;

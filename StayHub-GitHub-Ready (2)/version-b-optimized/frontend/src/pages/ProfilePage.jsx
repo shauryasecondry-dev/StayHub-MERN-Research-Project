@@ -1,0 +1,5 @@
+import { useEffect,useState } from "react";
+import { Link,Navigate } from "react-router-dom";
+import { api } from "../services/api";
+import { useAuth } from "../context/AuthContext";
+export default function ProfilePage(){const {user}=useAuth();const [profile,setProfile]=useState(null),[error,setError]=useState("");useEffect(()=>{if(user)api("/me",{token:user.token}).then(setProfile).catch(e=>setError(e.message))},[user?.token]);if(!user)return <Navigate to="/login" replace/>;if(error)return <p className="error-message">{error}</p>;if(!profile)return <p className="loading">Loading profile…</p>;return <section className="profile-page"><span className="eyebrow">YOUR STAYHUB ACCOUNT</span><h1>Welcome, {profile.username}</h1><div className="profile-card"><div className="profile-avatar">{profile.username.slice(0,1).toUpperCase()}</div><div><h2>{profile.username}</h2><p>{profile.role}</p><small>Member since {new Date(profile.createdAt).toLocaleDateString()}</small></div></div><Link className="primary-button profile-link" to="/listings/new">Add a stay</Link></section>}
